@@ -1,9 +1,6 @@
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
-var LINE_URL='https://line.me/R/ti/p/@825gowqf';
-var CTA_Q='想知道這間收租划不划算？';
-var CTA_A='LINE@ @825gowqf 傳『投報』給我';
 var current=null, editing=false;
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -166,7 +163,7 @@ function render(f){
    '<div class="pic plan" data-img="planUrl"><span class="tag">格局圖</span>'+planImg+'</div></div>'+
    '<div class="caption"><span>位置為示意，實際以現場為準。</span><span>本格局圖僅供參考使用，仍應以現場看屋結果為準。</span></div>'+
    '<div class="foot"><div><div class="brand">經紀業</div><div class="co" data-k="store" contenteditable="false">'+esc(f.store)+'</div></div>'+
-   '<div class="line">'+CTA_Q+'<br>'+CTA_A+'<small>'+LINE_URL.replace('https://','')+'</small></div></div>'+
+   '<div class="line">翔買鶴厝</div></div>'+
   '</div>';
   $('#scaler').innerHTML=h;
   // 圖片載入失敗：重試一次，仍失敗就顯示「暫未提供」
@@ -238,7 +235,7 @@ $('#imgfile').addEventListener('change',function(){
 
 function status(msg,err){var s=$('#status');s.innerHTML=msg||'';s.className='status'+(err?' err':'')}
 
-var FRIENDLY='抱歉，這個連結讀不到物件資料 🙏<br>請確認是物件分享連結（網址裡有 <b>ycut.com.tw/case-info/</b>），物件也可能已經下架。<br>需要協助的話，<a href="'+LINE_URL+'" target="_blank" rel="noopener">LINE@ @825gowqf</a> 傳連結給我，我幫你整理。<br><button type="button" class="blankbtn">或改用空白表格自己填</button>';
+var FRIENDLY='抱歉，這個連結讀不到物件資料。<br>請確認是物件分享連結（網址裡有 <b>ycut.com.tw/case-info/</b>），物件也可能已經下架。<br><button type="button" class="blankbtn">或改用空白表格自己填</button>';
 
 function load(input){
   var id=parseId(input);
@@ -295,7 +292,6 @@ $('#pdf').addEventListener('click',function(){
   snapshot().then(function(c){
     var pdf=new jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
     pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);
-    pdf.link(0,280,210,17,{url:LINE_URL});
     saveBlob(pdf.output('blob'),fname('pdf'));
     status('PDF 已下載。');
   }).catch(function(e){console.warn(e);status('PDF 產生失敗，請重新整理再試一次。',true)});
