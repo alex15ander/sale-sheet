@@ -14,7 +14,7 @@
   padding-top: 8px;
   background: transparent;
   border: 0;
-  color: #0F2042;
+  color: var(--color-ink);
   text-align: left;
 }
 .brand-nav-bar {
@@ -28,7 +28,7 @@
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  color: #0F2042;
+  color: var(--color-ink);
   font-weight: 600;
   font-size: 17px;
   min-height: 44px;
@@ -38,7 +38,7 @@
   height: 32px;
   border-radius: 8px;
   object-fit: contain;
-  background: #FFFFFF;
+  background: var(--color-surface);
   display: block;
 }
 .nav-back-pill {
@@ -47,15 +47,15 @@
   gap: 4px;
   font-size: 15px;
   font-weight: 500;
-  color: #0F2042;
-  background-color: #E8E8ED;
+  color: var(--color-ink);
+  background-color: var(--color-chip);
   padding: 8px 14px;
   border-radius: 980px;
   text-decoration: none;
   min-height: 36px;
 }
 .nav-back-pill:hover {
-  background-color: #DEDEE3;
+  background-color: var(--color-chip-hover);
 }
 .header-hero {
   text-align: left;
@@ -65,13 +65,13 @@
   font-size: 34px;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: #0F2042;
+  color: var(--color-ink);
   line-height: 1.15;
   margin-bottom: 8px;
 }
 .page-subtitle {
   font-size: 17px;
-  color: #6E6E73;
+  color: var(--color-secondary);
   line-height: 1.4;
 }
 @media (max-width: 399px) {
@@ -79,27 +79,27 @@
 }
 
 *{box-sizing:border-box}
-body{margin:0;background:#F5F5F7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang TC","Noto Sans TC","Helvetica Neue",sans-serif;color:#0F2042;-webkit-text-size-adjust:100%}
-.hero{background:#F5F5F7;color:#0F2042;padding:28px 16px 22px;text-align:center;border-bottom:1px solid rgba(60,60,67,.12)}
-.brand-top{font-size:13px;letter-spacing:2px;color:#0F2042;font-weight:700}
+body{margin:0;background:var(--color-bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang TC","Noto Sans TC","Helvetica Neue",sans-serif;color:var(--color-ink);-webkit-text-size-adjust:100%}
+.hero{background:var(--color-bg);color:var(--color-ink);padding:28px 16px 22px;text-align:center;border-bottom:1px solid var(--color-separator)}
+.brand-top{font-size:13px;letter-spacing:2px;color:var(--color-ink);font-weight:700}
 .hero h1{font-size:24px;margin:6px 0 4px}
-.sub{margin:0 auto 14px;font-size:14px;color:#6E6E73;max-width:520px;line-height:1.6}
+.sub{margin:0 auto 14px;font-size:14px;color:var(--color-secondary);max-width:520px;line-height:1.6}
 #form{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto}
-#url{width:100%;padding:14px 12px;border-radius:12px;border:1px solid rgba(60,60,67,.12);font-size:16px;background:#fff;color:#0F2042}
-.hero button{padding:14px 16px;border:0;border-radius:12px;background:#0F2042;color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+#url{width:100%;padding:14px 12px;border-radius:12px;border:1px solid var(--color-input-border, var(--color-separator));font-size:16px;background:var(--color-surface);color:var(--color-ink)}
+.hero button{padding:14px 16px;border:0;border-radius:12px;background:var(--color-accent);color:var(--color-on-accent);font-weight:700;font-size:17px;cursor:pointer}
 .hero button:disabled{opacity:.5}
-.hero button.ghost{background:#fff;color:#0F2042;border:1.5px solid rgba(60,60,67,.18)}
-.hero button.ghost.on{background:#0F2042;color:#fff;border-color:#0F2042}
+.hero button.ghost{background:var(--color-surface);color:var(--color-ink);border:1.5px solid var(--color-separator)}
+.hero button.ghost.on{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent)}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:12px auto 0}
 .actions #edit{grid-column:1 / -1;font-size:15px;padding:10px}
-.status{margin:10px auto 0;font-size:14px;color:#6E6E73;max-width:560px;line-height:1.6;min-height:1em}
-.status.err{background:#fff;color:#b42318;border-radius:10px;padding:10px 12px;text-align:left}
-.hint{font-size:13px;color:#6E6E73;max-width:560px;margin:10px auto 0;line-height:1.6}
+.status{margin:10px auto 0;font-size:14px;color:var(--color-secondary);max-width:560px;line-height:1.6;min-height:1em}
+.status.err{background:var(--color-danger-bg, #fff);color:var(--color-danger, #b42318);border-radius:10px;padding:10px 12px;text-align:left}
+.hint{font-size:13px;color:var(--color-secondary);max-width:560px;margin:10px auto 0;line-height:1.6}
 #stage{padding:16px 0;overflow:hidden}
 #scaler{transform-origin:top left;width:794px;margin:0 auto}
-.disclaimer{text-align:center;padding:4px 16px 28px;font-size:12px;color:#6E6E73;max-width:560px;margin:0 auto;line-height:1.6}
+.disclaimer{text-align:center;padding:4px 16px 28px;font-size:12px;color:var(--color-secondary);max-width:560px;margin:0 auto;line-height:1.6}
 /* ===== A4 sheet: 794 x 1123 css px ===== */
-.sheet{width:794px;height:1123px;margin:0 auto;background:#fff;padding:30px 34px 22px;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.sheet{width:794px;height:1123px;margin:0 auto;background:#fff;color:#0F2042;padding:30px 34px 22px;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.18);display:flex;flex-direction:column}
 .head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:3px solid #0F2042;padding-bottom:6px;margin-bottom:8px}
 .head .no{font-size:13px;color:#444;letter-spacing:.5px}
 .head .no b{font-size:15px;color:#111}
@@ -141,19 +141,23 @@ table.grid{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5
   #scaler{transform:none!important;width:auto;height:auto!important}
   .sheet{box-shadow:none;margin:0}
 }
-.status .blankbtn{margin-top:8px;width:100%;background:#0F2042;color:#fff;font-size:15px;padding:10px}
+.status .blankbtn{margin-top:8px;width:100%;background:var(--color-accent);color:var(--color-on-accent);font-size:15px;padding:10px}
 [hidden]{display:none!important}
 .edit-only{display:none;font-style:normal}.editing .edit-only{display:inline}
 
 .tool-panel{max-width:560px;margin:0 auto;padding:16px 16px 8px;text-align:center}
 .tool-panel #form{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto}
-.tool-panel #url{width:100%;padding:14px 12px;border-radius:12px;border:1px solid rgba(60,60,67,.12);font-size:16px;background:#fff;color:#0F2042}
-.tool-panel button{padding:14px 16px;border:0;border-radius:12px;background:#0F2042;color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.tool-panel #url{width:100%;padding:14px 12px;border-radius:12px;border:1px solid var(--color-input-border, var(--color-separator));font-size:16px;background:var(--color-surface);color:var(--color-ink)}
+.tool-panel button{padding:14px 16px;border:0;border-radius:12px;background:var(--color-accent);color:var(--color-on-accent);font-weight:700;font-size:17px;cursor:pointer}
 .tool-panel button:disabled{opacity:.5}
-.tool-panel button.ghost{background:#fff;color:#0F2042;border:1.5px solid rgba(60,60,67,.18)}
-.tool-panel button.ghost.on{background:#0F2042;color:#fff;border-color:#0F2042}
+.tool-panel button.ghost{background:var(--color-surface);color:var(--color-ink);border:1.5px solid var(--color-separator)}
+.tool-panel button.ghost.on{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent)}
 .tool-panel .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:12px auto 0}
 .tool-panel .actions #edit{grid-column:1 / -1;font-size:15px;padding:10px}
-.tool-panel .status{margin:10px auto 0;font-size:14px;color:#6E6E73;max-width:560px;line-height:1.6;min-height:1em}
-.tool-panel .status.err{background:#fff;color:#b42318;border-radius:10px;padding:10px 12px;text-align:left}
-.tool-panel .hint{font-size:13px;color:#6E6E73;max-width:560px;margin:10px auto 0;line-height:1.6}
+.tool-panel .status{margin:10px auto 0;font-size:14px;color:var(--color-secondary);max-width:560px;line-height:1.6;min-height:1em}
+.tool-panel .status.err{background:var(--color-danger-bg, #fff);color:var(--color-danger, #b42318);border-radius:10px;padding:10px 12px;text-align:left}
+.tool-panel .hint{font-size:13px;color:var(--color-secondary);max-width:560px;margin:10px auto 0;line-height:1.6}
+
+/* The printed / exported 售資 stays light so PNG、PDF 與紙本一致 */
+.sheet, .sheet * { color-scheme: light; }
+

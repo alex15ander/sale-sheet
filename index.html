@@ -10,6 +10,24 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alex15ander.github.io/sale-sheet/">
 <meta name="theme-color" content="#F5F5F7">
+<script>
+  (function () {
+    var key = "ecard-theme";
+    var theme;
+    try {
+      var stored = localStorage.getItem(key);
+      if (stored === "light" || stored === "dark") theme = stored;
+    } catch (e) {}
+    if (!theme) {
+      theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#F5F5F7");
+  })();
+</script>
+<link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -18,11 +36,17 @@
 <div class="ecard-header-wrap no-print">
   <header class="site-header">
     <nav class="brand-nav-bar" aria-label="導覽">
-      <a href="https://alex15ander.github.io/ecard/#apps" class="brand-nav-link" title="回電子名片小應用分頁">
+      <a href="https://alex15ander.github.io/ecard/#sell" class="brand-nav-link" id="brand-nav-link" title="回電子名片賣房分頁">
         <img src="assets/logo.png" alt="" width="32" height="32" class="brand-logo-img" aria-hidden="true">
         <span>翔買鶴厝</span>
       </a>
-      <a href="https://alex15ander.github.io/ecard/#apps" class="nav-back-pill">‹ 回小應用</a>
+      <div class="brand-nav-actions">
+        <a href="https://alex15ander.github.io/ecard/#sell" class="nav-back-pill" id="nav-back-pill">‹ 回賣房</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切換深色模式" title="切換深色">
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+        </button>
+      </div>
     </nav>
     <div class="header-hero">
       <h1 class="page-title">售資產生器</h1>
@@ -47,6 +71,27 @@
 <p class="disclaimer no-print">資料取自物件公開頁面，實際內容以現場看屋及產權資料為準。</p>
 <input type="file" id="imgfile" accept="image/*" hidden>
 <script src="app.js"></script>
+
+<script>
+  (function () {
+    var brand = document.getElementById("brand-nav-link");
+    var pill = document.getElementById("nav-back-pill");
+    var from = "";
+    try { from = new URLSearchParams(window.location.search).get("from") || ""; } catch (e) {}
+    var map = {
+      buy: { href: "https://alex15ander.github.io/ecard/#buy", label: "‹ 回買房", title: "回電子名片買房分頁" },
+      rent: { href: "https://alex15ander.github.io/ecard/#rent", label: "‹ 回收租", title: "回電子名片收租分頁" },
+      invest: { href: "https://alex15ander.github.io/ecard/#investor", label: "‹ 回投資客", title: "回電子名片投資客分頁" },
+      investor: { href: "https://alex15ander.github.io/ecard/#investor", label: "‹ 回投資客", title: "回電子名片投資客分頁" },
+      apps: { href: "https://alex15ander.github.io/ecard/#apps", label: "‹ 回小應用", title: "回電子名片小應用分頁" }
+    };
+    var dest = map[from];
+    if (!dest) return;
+    if (pill) { pill.href = dest.href; pill.textContent = dest.label; }
+    if (brand) { brand.href = dest.href; brand.title = dest.title; }
+  })();
+</script>
+<script src="assets/theme.js"></script>
 <script data-goatcounter="https://alex15ander-ecard.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
